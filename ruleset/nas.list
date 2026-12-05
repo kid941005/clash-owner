@@ -136,7 +136,7 @@ DOMAIN-SUFFIX,ksiwgreasi.com
 DOMAIN-SUFFIX,xn--123-vd0gw60p.com
 DOMAIN-SUFFIX,trae.ai
 DOMAIN,appleid.apple.com
-
+DOMAIN-SUFFIX,lrclib.net
 # ============ 已失效，留档待确认 ============
 # wly312.buzz / wly311.buzz / 332532.xyz：NXDOMAIN（A+AAAA 双查，2026-11-07），机场疑似换域
 # unodesource.com：NXDOMAIN，且已被 DOMAIN-KEYWORD,nodesource 覆盖，无需单列
@@ -144,3 +144,5 @@ DOMAIN,appleid.apple.com
 # DOMAIN-SUFFIX,wly311.buzz
 # DOMAIN-SUFFIX,332532.xyz
 # DOMAIN-SUFFIX,unodesource.com
+
+lrclib.net
