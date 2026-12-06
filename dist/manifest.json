@@ -1,8 +1,8 @@
 {
-  "generated": "2026-12-06T11:58:21+00:00",
-  "total": 414174,
-  "entries_before_dedupe": 851748,
-  "duplicates_removed": 437574,
+  "generated": "2026-12-06T11:59:01+00:00",
+  "total": 414371,
+  "entries_before_dedupe": 851986,
+  "duplicates_removed": 437615,
   "allowlisted": 0,
   "sources": {
     "neohosts-basic": {
@@ -15,7 +15,11 @@
     },
     "hagezi-pro": {
       "ok": true,
-      "count": 234808
+      "count": 235046
+    },
+    "adguard-dns": {
+      "ok": true,
+      "count": 199523
     },
     "anti-ad": {
       "ok": true,
@@ -24,14 +28,10 @@
     "oisd-small": {
       "ok": true,
       "count": 64512
-    },
-    "adguard-dns": {
-      "ok": true,
-      "count": 199523
     }
   },
-  "sha256": "5ddb37f7472d8a77cea66e5c94dfc47d4909e63aa0d121999f54a62afa305c99",
+  "sha256": "36d49046bca107c176f66d52554ebdfbab2dea1e07ccd4a06563ecd696b47e29",
   "output": "dist/numa-block.txt",
-  "bytes": 8586104,
+  "bytes": 8590101,
   "unchanged": false
 }
