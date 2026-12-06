@@ -21,6 +21,9 @@ SOURCES = [
     {"name": "217heidai",  "url": "https://cdn.jsdelivr.net/gh/217heidai/adblockfilters@main/rules/adblockdns.txt", "fmt": "adblock"},
     {"name": "oisd-small", "url": "https://small.oisd.nl/domainswild", "fmt": "domain"},
     {"name": "adguard-dns", "url": "https://adguardteam.github.io/AdGuardSDNSFilter/Filters/filter.txt", "fmt": "adblock"},
+    # 中文补充：这两个是浏览器层过滤规则（大量元素隐藏/带 $domain 作用域），必须走 strict 解析
+    {"name": "cjx-annoyance", "url": "https://filters.adtidy.org/extension/ublock/filters/220.txt", "fmt": "adblock-strict"},
+    {"name": "adguard-chinese", "url": "https://filters.adtidy.org/extension/ublock/filters/224.txt", "fmt": "adblock-strict"},
 ]
 
 ALLOW_FILES = ["blocklist/allow.txt"]
@@ -29,6 +32,60 @@ MANIFEST = "dist/manifest.json"
 UA = {"User-Agent": "clash-owner-blocklist-builder/1.0"}
 DOMAIN_RE = re.compile(r"^[a-z0-9]([a-z0-9._-]*[a-z0-9])?$")
 BAD = {"localhost", "localhost.localdomain", "broadcasthost", "local"}
+# 误杀保护：这些域（含其子域）永远不允许整域封禁
+BRANDS = {
+    "baidu.com", "163.com", "126.net", "qq.com", "tencent.com", "taobao.com", "tmall.com",
+    "alipay.com", "jd.com", "t.cn", "weibo.com", "bilibili.com", "zhihu.com", "douyin.com",
+    "xiaomi.com", "huawei.com", "apple.com", "microsoft.com", "google.com", "github.com",
+    "aliyun.com", "alicdn.com", "gtimg.com", "qqmail.com", "sina.com.cn", "sohu.com",
+    "iqiyi.com", "youku.com", "puma.com", "12306.cn", "icbc.com.cn", "cmbchina.com",
+    "unionpay.com", "meituan.com", "dianping.com", "pinduoduo.com", "kuaishou.com",
+    "xiaohongshu.com", "dingtalk.com", "feishu.cn", "wps.cn", "qcloud.com", "myqcloud.com",
+    "bdstatic.com", "gstatic.com", "cloudflare.com",
+}
+IP_RE = re.compile(r"^\d{1,3}(\.\d{1,3}){3}$")
+
+
+def parse_strict(text):
+    """仅接受 \"||domain^\" 这种整域封禁；丢弃带 $ 选项、带路径、元素隐藏、例外、裸 IP 与品牌域。
+    返回 (domains, skipped) —— skipped 记录各类丢弃数量，写进 manifest 便于审计。"""
+    out, skipped = set(), {"options": 0, "path": 0, "cosmetic": 0, "exception": 0, "ip": 0, "brand": 0, "invalid": 0}
+    for line in text.splitlines():
+        s = line.strip()
+        if not s or s[0] in "#!":
+            continue
+        if s.startswith("@@"):
+            skipped["exception"] += 1
+            continue
+        if "#" in s:
+            skipped["cosmetic"] += 1
+            continue
+        if s.startswith("||"):
+            body = s[2:]
+            if "$" in body:
+                skipped["options"] += 1
+                continue
+            if "/" in body:
+                skipped["path"] += 1
+                continue
+            d = body.rstrip("^").strip(".").lower()
+        elif s.startswith(("0.0.0.0", "127.0.0.1", "::")):
+            parts = s.split("#")[0].split()
+            d = parts[1].lower().strip(".") if len(parts) > 1 else ""
+        else:
+            continue
+        if not d or "." not in d or not valid(d):
+            skipped["invalid"] += 1
+            continue
+        if IP_RE.match(d):
+            skipped["ip"] += 1
+            continue
+        if any(d == b or d.endswith("." + b) for b in BRANDS):
+            skipped["brand"] += 1
+            continue
+        out.add(d)
+    return out, skipped
+
 
 
 def fetch(url, timeout=180):
@@ -90,8 +147,14 @@ def main():
         for f in concurrent.futures.as_completed(futs):
             s = futs[f]
             try:
-                doms = parse(f.result(), s["fmt"])
-                results[s["name"]] = {"ok": True, "count": len(doms)}
+                if s["fmt"] == "adblock-strict":
+                    doms, skipped = parse_strict(f.result())
+                else:
+                    doms, skipped = parse(f.result(), s["fmt"]), {}
+                res = {"ok": True, "count": len(doms)}
+                if skipped:
+                    res["skipped"] = skipped
+                results[s["name"]] = res
                 merged |= doms
             except Exception as e:
                 results[s["name"]] = {"ok": False, "error": str(e)[:200]}

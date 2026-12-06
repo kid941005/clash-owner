@@ -40,9 +40,13 @@ rules:
 | [217heidai/adblockfilters](https://github.com/217heidai/adblockfilters) | 241,710 | 见上游仓库 |
 | [anti-AD](https://github.com/privacy-protection-tools/anti-AD) | 108,784 | MIT |
 | [AdGuard DNS filter](https://github.com/AdguardTeam/AdGuardSDNSFilter) | 199,523 | GPL-3.0 |
+| [CJX's Annoyance](https://github.com/cjx82630/cjx-annoyance)（AdGuard 过滤规则 220，浏览器层，**strict 解析**） | 103 | GPL-3.0 |
+| [AdGuard 中文过滤器](https://github.com/AdguardTeam/AdguardFilters)（过滤规则 224，浏览器层，**strict 解析**） | 5,801 | GPL-3.0 |
 | [OISD](https://oisd.nl) small | 64,512 | 见 oisd.nl |
 
-合计 849,575 条 → 去重后 413,966 条（去重 51%）。改源请编辑 `scripts/build-blocklist.py` 的 `SOURCES`；支持纯域名、hosts、AdGuard(`||domain^`) 三种格式。
+合计 855,479 条 → 去重后 413,967 条（去重 52%）。
+
+> 220/224 这两份中文规则是**浏览器层**过滤器（元素隐藏 + 带 `$domain=` 作用域的网络规则），DNS 层能用的只有 `||domain^` 这种整域封禁。脚本对它们启用 `adblock-strict`：丢弃带 `$` 选项、带路径、元素隐藏(`##`)、例外(`@@`)、裸 IP，以及命中 `BRANDS` 误杀保护名单的整域规则；丢弃明细写进 `dist/manifest.json` 的 `skipped`。实测这两份对最终结果只贡献 **1 个**新域名——中文 App 推广位基本靠 URL 路径/元素隐藏，DNS 拦不到。改源请编辑 `scripts/build-blocklist.py` 的 `SOURCES`；支持纯域名、hosts、AdGuard(`||domain^`) 三种格式。
 
 输出已排序，且只在域名内容真正变化时才提交（manifest 的时间戳不会造成空提交）。
 
