@@ -20,6 +20,7 @@ SOURCES = [
     {"name": "anti-ad",    "url": "https://anti-ad.net/domains.txt", "fmt": "domain"},
     {"name": "217heidai",  "url": "https://cdn.jsdelivr.net/gh/217heidai/adblockfilters@main/rules/adblockdns.txt", "fmt": "adblock"},
     {"name": "oisd-small", "url": "https://small.oisd.nl/domainswild", "fmt": "domain"},
+    {"name": "adguard-dns", "url": "https://adguardteam.github.io/AdGuardSDNSFilter/Filters/filter.txt", "fmt": "adblock"},
 ]
 
 ALLOW_FILES = ["blocklist/allow.txt"]
