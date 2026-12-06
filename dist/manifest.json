@@ -1,0 +1,28 @@
+{
+  "generated": "2026-12-06T11:44:11+00:00",
+  "total": 397114,
+  "entries_before_dedupe": 650052,
+  "duplicates_removed": 252938,
+  "allowlisted": 0,
+  "sources": {
+    "217heidai": {
+      "ok": true,
+      "count": 241710
+    },
+    "hagezi-pro": {
+      "ok": true,
+      "count": 235046
+    },
+    "anti-ad": {
+      "ok": true,
+      "count": 108784
+    },
+    "oisd-small": {
+      "ok": true,
+      "count": 64512
+    }
+  },
+  "sha256": "0254d35c3fb6df3cdbf01e91699ce7f5c7135605fc3fb3ba814235a1543fc238",
+  "output": "dist/numa-block.txt",
+  "bytes": 8216738
+}
