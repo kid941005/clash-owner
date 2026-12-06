@@ -1,25 +1,21 @@
 {
-  "generated": "2026-12-06T11:59:01+00:00",
-  "total": 414371,
-  "entries_before_dedupe": 851986,
-  "duplicates_removed": 437615,
+  "generated": "2026-12-06T12:01:58+00:00",
+  "total": 418893,
+  "entries_before_dedupe": 1058744,
+  "duplicates_removed": 639851,
   "allowlisted": 0,
   "sources": {
-    "neohosts-basic": {
-      "ok": true,
-      "count": 2411
-    },
     "217heidai": {
       "ok": true,
       "count": 241710
     },
+    "loyalsoldier-reject": {
+      "ok": true,
+      "count": 209169
+    },
     "hagezi-pro": {
       "ok": true,
       "count": 235046
-    },
-    "adguard-dns": {
-      "ok": true,
-      "count": 199523
     },
     "anti-ad": {
       "ok": true,
@@ -28,10 +24,14 @@
     "oisd-small": {
       "ok": true,
       "count": 64512
+    },
+    "adguard-dns": {
+      "ok": true,
+      "count": 199523
     }
   },
-  "sha256": "36d49046bca107c176f66d52554ebdfbab2dea1e07ccd4a06563ecd696b47e29",
+  "sha256": "af3c36995e6b0944d7371274f08f1662bbb4346a76df85573ab8da64980a2fd0",
   "output": "dist/numa-block.txt",
-  "bytes": 8590101,
+  "bytes": 8673945,
   "unchanged": false
 }

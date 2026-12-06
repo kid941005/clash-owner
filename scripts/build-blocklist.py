@@ -10,7 +10,9 @@ Outputs:
     dist/manifest.json     generated time, per-source counts, sha256
 
 Editing sources: change SOURCES below. Supported input formats: plain domain,
-hosts file (0.0.0.0 / 127.0.0.1 / ::), AdGuard (||domain^). File extension is irrelevant.
+hosts file (0.0.0.0 / 127.0.0.1 / ::), AdGuard (||domain^), clash rule-provider payload
+(payload: + "  - '+.domain'"). File extension is irrelevant.
+Sources marked optional:True are skipped unless env BLOCKLIST_OPTIONAL=1.
 Whitelist: blocklist/allow.txt (one domain per line, # comments) is subtracted from the result.
 """
 import concurrent.futures, datetime, gzip, hashlib, json, os, re, sys, urllib.request
@@ -21,8 +23,10 @@ SOURCES = [
     {"name": "217heidai",  "url": "https://cdn.jsdelivr.net/gh/217heidai/adblockfilters@main/rules/adblockdns.txt", "fmt": "adblock"},
     {"name": "oisd-small", "url": "https://small.oisd.nl/domainswild", "fmt": "domain"},
     {"name": "adguard-dns", "url": "https://adguardteam.github.io/AdGuardSDNSFilter/Filters/filter.txt", "fmt": "adblock"},
-    # 中文补充（hosts 格式）。注意：上游 2021-06 之后未再更新，仅作历史国内推广位补充。
-    {"name": "neohosts-basic", "url": "https://cdn.jsdelivr.net/gh/neoFelhz/neohosts@gh-pages/basic/hosts.txt", "fmt": "domain"},
+    # 中文补充：Loyalsoldier clash-rules reject 列表（clash payload 格式，维护活跃）
+    {"name": "loyalsoldier-reject", "url": "https://cdn.jsdelivr.net/gh/Loyalsoldier/clash-rules@release/reject.txt", "fmt": "clash-payload"},
+    # 可选源：默认不参与构建（上游 2021-06 后停更，仅历史国内推广位）。BLOCKLIST_OPTIONAL=1 时启用。
+    {"name": "neohosts-basic", "url": "https://cdn.jsdelivr.net/gh/neoFelhz/neohosts@gh-pages/basic/hosts.txt", "fmt": "domain", "optional": True},
 ]
 
 ALLOW_FILES = ["blocklist/allow.txt"]
@@ -106,6 +110,19 @@ def parse(text, fmt):
         line = line.strip()
         if not line or line[0] in "#!":
             continue
+        if fmt == "clash-payload":
+            # clash rule-provider：首行 payload:，其后每行 "  - '+.domain'"；非域名规则由 valid() 过滤
+            if not line.startswith("-"):
+                continue
+            d = line[1:].strip().strip("\"'")
+            for pfx in ("+.", "*.", "."):
+                if d.startswith(pfx):
+                    d = d[len(pfx):]
+                    break
+            d = d.lower().strip(".")
+            if valid(d):
+                out.add(d)
+            continue
         if line.startswith(("0.0.0.0", "127.0.0.1", "::")):
             parts = line.split("#")[0].split()
             for a in parts[1:]:
@@ -139,10 +156,16 @@ def load_allow():
     return allow
 
 
+def active_sources():
+    want_optional = os.environ.get("BLOCKLIST_OPTIONAL", "").strip().lower() in ("1", "true", "yes", "on")
+    return [s for s in SOURCES if not s.get("optional") or want_optional]
+
+
 def main():
     results, merged = {}, set()
+    sources = active_sources()
     with concurrent.futures.ThreadPoolExecutor(max_workers=6) as ex:
-        futs = {ex.submit(fetch, s["url"]): s for s in SOURCES}
+        futs = {ex.submit(fetch, s["url"]): s for s in sources}
         for f in concurrent.futures.as_completed(futs):
             s = futs[f]
             try:
