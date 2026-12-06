@@ -1,13 +1,13 @@
 {
-  "generated": "2026-12-06T11:55:43+00:00",
-  "total": 413770,
-  "entries_before_dedupe": 855241,
-  "duplicates_removed": 441471,
+  "generated": "2026-12-06T11:58:21+00:00",
+  "total": 414174,
+  "entries_before_dedupe": 851748,
+  "duplicates_removed": 437574,
   "allowlisted": 0,
   "sources": {
-    "adguard-dns": {
+    "neohosts-basic": {
       "ok": true,
-      "count": 199523
+      "count": 2411
     },
     "217heidai": {
       "ok": true,
@@ -21,39 +21,17 @@
       "ok": true,
       "count": 108784
     },
-    "adguard-chinese": {
-      "ok": true,
-      "count": 5801,
-      "skipped": {
-        "options": 654,
-        "path": 3825,
-        "cosmetic": 7632,
-        "exception": 1063,
-        "ip": 5,
-        "brand": 38,
-        "invalid": 118
-      }
-    },
     "oisd-small": {
       "ok": true,
       "count": 64512
     },
-    "cjx-annoyance": {
+    "adguard-dns": {
       "ok": true,
-      "count": 103,
-      "skipped": {
-        "options": 53,
-        "path": 521,
-        "cosmetic": 1071,
-        "exception": 7,
-        "ip": 1,
-        "brand": 12,
-        "invalid": 7
-      }
+      "count": 199523
     }
   },
-  "sha256": "22c4d3596dd81541e6ed82b05963b3430abd82a26fb6556fdebec746f99a5c41",
+  "sha256": "5ddb37f7472d8a77cea66e5c94dfc47d4909e63aa0d121999f54a62afa305c99",
   "output": "dist/numa-block.txt",
-  "bytes": 8579004,
+  "bytes": 8586104,
   "unchanged": false
 }

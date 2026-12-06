@@ -21,9 +21,8 @@ SOURCES = [
     {"name": "217heidai",  "url": "https://cdn.jsdelivr.net/gh/217heidai/adblockfilters@main/rules/adblockdns.txt", "fmt": "adblock"},
     {"name": "oisd-small", "url": "https://small.oisd.nl/domainswild", "fmt": "domain"},
     {"name": "adguard-dns", "url": "https://adguardteam.github.io/AdGuardSDNSFilter/Filters/filter.txt", "fmt": "adblock"},
-    # 中文补充：这两个是浏览器层过滤规则（大量元素隐藏/带 $domain 作用域），必须走 strict 解析
-    {"name": "cjx-annoyance", "url": "https://filters.adtidy.org/extension/ublock/filters/220.txt", "fmt": "adblock-strict"},
-    {"name": "adguard-chinese", "url": "https://filters.adtidy.org/extension/ublock/filters/224.txt", "fmt": "adblock-strict"},
+    # 中文补充（hosts 格式）。注意：上游 2021-06 之后未再更新，仅作历史国内推广位补充。
+    {"name": "neohosts-basic", "url": "https://cdn.jsdelivr.net/gh/neoFelhz/neohosts@gh-pages/basic/hosts.txt", "fmt": "domain"},
 ]
 
 ALLOW_FILES = ["blocklist/allow.txt"]
