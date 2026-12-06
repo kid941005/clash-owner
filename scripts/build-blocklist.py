@@ -18,6 +18,7 @@ Whitelist: blocklist/allow.txt (one domain per line, # comments) is subtracted f
 import concurrent.futures, datetime, gzip, hashlib, json, os, re, sys, urllib.request
 
 SOURCES = [
+    {"name": "hagezi-light", "url": "https://fastly.jsdelivr.net/gh/hagezi/dns-blocklists@main/wildcard/light-onlydomains.txt", "fmt": "domain"},
     {"name": "hagezi-pro", "url": "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@main/wildcard/pro-onlydomains.txt", "fmt": "domain"},
     {"name": "anti-ad",    "url": "https://anti-ad.net/domains.txt", "fmt": "domain"},
     {"name": "217heidai",  "url": "https://cdn.jsdelivr.net/gh/217heidai/adblockfilters@main/rules/adblockdns.txt", "fmt": "adblock"},
@@ -32,6 +33,15 @@ SOURCES = [
 ALLOW_FILES = ["blocklist/allow.txt"]
 OUT = "dist/numa-block.txt"
 MANIFEST = "dist/manifest.json"
+
+# 产物档位。slim 给 numa 快速启动（Hagezi Light + anti-AD + Loyalsoldier），full 为全量。
+# BLOCKLIST_PROFILE=slim|full 只构建其中一档；不设则两档都构建。
+PROFILES = {
+    "slim": {"sources": ["hagezi-light", "anti-ad", "loyalsoldier-reject"],
+             "out": OUT, "manifest": MANIFEST},
+    "full": {"sources": ["hagezi-pro", "anti-ad", "loyalsoldier-reject", "217heidai"],
+             "out": "dist/numa-block-full.txt", "manifest": "dist/manifest-full.json"},
+}
 UA = {"User-Agent": "clash-owner-blocklist-builder/1.0"}
 DOMAIN_RE = re.compile(r"^[a-z0-9]([a-z0-9._-]*[a-z0-9])?$")
 BAD = {"localhost", "localhost.localdomain", "broadcasthost", "local"}
@@ -161,63 +171,86 @@ def active_sources():
     return [s for s in SOURCES if not s.get("optional") or want_optional]
 
 
+def prune_children(s):
+    """去掉父域已在集合里的子域：numa/clash 都按后缀命中，父域已覆盖，删掉不改变拦截效果。"""
+    return {d for d in s if not (d.count(".") > 1 and d.split(".", 1)[1] in s)}
+
+
 def main():
-    results, merged = {}, set()
-    sources = active_sources()
+    allow = load_allow()
+    wanted = os.environ.get("BLOCKLIST_PROFILE", "").strip().lower()
+    profiles = {k: v for k, v in PROFILES.items() if not wanted or k == wanted}
+    if not profiles:
+        print("unknown BLOCKLIST_PROFILE=%s (choose: %s)" % (wanted, ", ".join(PROFILES)), file=sys.stderr)
+        return 1
+
+    by_name = {s["name"]: s for s in active_sources()}
+    extra = [n for n, s in by_name.items() if s.get("optional")]
+    need = []
+    for spec in profiles.values():
+        for n in spec["sources"] + extra:
+            if n in by_name and n not in need:
+                need.append(n)
+
+    doms_by_source, fetched = {}, {}
     with concurrent.futures.ThreadPoolExecutor(max_workers=6) as ex:
-        futs = {ex.submit(fetch, s["url"]): s for s in sources}
+        futs = {ex.submit(fetch, by_name[n]["url"]): n for n in need}
         for f in concurrent.futures.as_completed(futs):
-            s = futs[f]
+            n = futs[f]
             try:
-                if s["fmt"] == "adblock-strict":
+                if by_name[n]["fmt"] == "adblock-strict":
                     doms, skipped = parse_strict(f.result())
                 else:
-                    doms, skipped = parse(f.result(), s["fmt"]), {}
-                res = {"ok": True, "count": len(doms)}
+                    doms, skipped = parse(f.result(), by_name[n]["fmt"]), {}
+                doms_by_source[n] = doms
+                fetched[n] = {"ok": True, "count": len(doms)}
                 if skipped:
-                    res["skipped"] = skipped
-                results[s["name"]] = res
-                merged |= doms
+                    fetched[n]["skipped"] = skipped
             except Exception as e:
-                results[s["name"]] = {"ok": False, "error": str(e)[:200]}
-
-    before = sum(v.get("count", 0) for v in results.values() if v.get("ok"))
-    allow = load_allow()
-    merged -= allow
-
-    if sum(1 for v in results.values() if v.get("ok")) == 0:
-        print("all sources failed; refusing to overwrite", file=sys.stderr)
-        return 1
-    if not merged:
-        print("empty result; refusing to overwrite", file=sys.stderr)
-        return 1
+                fetched[n] = {"ok": False, "error": str(e)[:200]}
 
     os.makedirs("dist", exist_ok=True)
-    lines = sorted(merged)
-    payload = ("\n".join(lines) + "\n").encode("utf-8")
-    sha = hashlib.sha256(payload).hexdigest()
-    unchanged = os.path.exists(OUT) and open(OUT, "rb").read() == payload
-    if not unchanged:
-        with open(OUT, "wb") as fh:
-            fh.write(payload)
-    manifest = {
-        "generated": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
-        "total": len(lines),
-        "entries_before_dedupe": before,
-        "duplicates_removed": before - len(lines),
-        "allowlisted": len(allow),
-        "sources": results,
-        "sha256": sha,
-        "output": OUT,
-        "bytes": len(payload),
-        "unchanged": unchanged,
-    }
-    if not unchanged:
-        with open(MANIFEST, "w", encoding="utf-8") as fh:
-            json.dump(manifest, fh, indent=2, ensure_ascii=False)
-            fh.write("\n")
-    print(json.dumps(manifest, indent=2, ensure_ascii=False))
-    return 0
+    rc = 0
+    for name, spec in profiles.items():
+        use = spec["sources"] + extra
+        merged = set()
+        for n in use:
+            if n in doms_by_source:
+                merged |= doms_by_source[n]
+        if not merged:
+            print("[%s] all sources failed; refusing to overwrite" % name, file=sys.stderr)
+            rc = 1
+            continue
+        before = sum(fetched[n]["count"] for n in use if n in doms_by_source)
+        merged = prune_children(merged - allow)
+        lines = sorted(merged)
+        payload = ("\n".join(lines) + "\n").encode("utf-8")
+        sha = hashlib.sha256(payload).hexdigest()
+        out, man = spec["out"], spec["manifest"]
+        unchanged = os.path.exists(out) and open(out, "rb").read() == payload
+        if not unchanged:
+            with open(out, "wb") as fh:
+                fh.write(payload)
+        manifest = {
+            "generated": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
+            "profile": name,
+            "total": len(lines),
+            "entries_before_dedupe": before,
+            "duplicates_removed": before - len(lines),
+            "allowlisted": len(allow),
+            "sources": {n: fetched[n] for n in use if n in fetched},
+            "sha256": sha,
+            "output": out,
+            "bytes": len(payload),
+            "unchanged": unchanged,
+        }
+        if not unchanged:
+            with open(man, "w", encoding="utf-8") as fh:
+                json.dump(manifest, fh, indent=2, ensure_ascii=False)
+                fh.write("\n")
+        print(json.dumps({"profile": name, "total": len(lines), "bytes": len(payload), "unchanged": unchanged,
+                          "sources": {n: fetched[n].get("count") for n in use if n in fetched}}, ensure_ascii=False))
+    return rc
 
 
 if __name__ == "__main__":

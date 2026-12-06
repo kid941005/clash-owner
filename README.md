@@ -3,7 +3,7 @@ clash 自用图标，配置文件
 
 每天 03:23（北京时间）由 GitHub Actions 自动聚合上游 → 归一为纯域名 → 去重 → 稳定排序 → 提交。
 
-- 产物：`dist/numa-block.txt`（一行一个域名，约 41.9 万条 / 8.7 MB）、`dist/manifest.json`（生成时间、各源条数、去重统计、sha256）
+- 产物：`dist/numa-block.txt`（**slim，281,188 条 / 5.87 MB**，给 numa 快速启动）+ `dist/manifest.json`；`dist/numa-block-full.txt`（**full，398,324 条 / 8.20 MB**）+ `dist/manifest-full.json`
 - 构建脚本：`scripts/build-blocklist.py`（Python 3.12 标准库，无第三方依赖；本地跑：`python scripts/build-blocklist.py`；可选源用 `BLOCKLIST_OPTIONAL=1 python scripts/build-blocklist.py` 启用）
 - 工作流：`.github/workflows/update-numa-blocklist.yml`（定时 + 手动 `workflow_dispatch`）
 - 白名单：`blocklist/allow.txt`（一行一个域名，# 注释；构建时从结果中扣除）
@@ -17,8 +17,21 @@ lists = [
   "file:///root/.config/numa/block-extra.txt",
 ]
 ```
-jsDelivr 缓存约 12 小时，需要立刻生效就访问
+`dist/numa-block.txt` 是 slim 版（约 5.9 MB），要全量就把 URL 换成 `dist/numa-block-full.txt`。jsDelivr 缓存约 12 小时，需要立刻生效就访问
 `https://purge.jsdelivr.net/gh/kid941005/clash-owner@main/dist/numa-block.txt` 刷新。
+
+### 启动还是慢？把列表放本地（真正的解法）
+numa 启动时**先下载远端列表**，`blocklist_cache` 只是「下载失败」时的兜底，所以列表越大、jsDelivr 越慢，启动越久。把文件落到 NAS 上、用 `file://` 读取是零等待的：
+```sh
+# NAS 上每天 04:00 更新一次本地副本（fnOS 计划任务 / cron）
+0 4 * * * curl -fsSL -o /var/lib/numa/numa-block.txt https://cdn.jsdelivr.net/gh/kid941005/clash-owner@main/dist/numa-block.txt
+```
+```toml
+[blocking]
+enabled = true
+lists = ["file:///var/lib/numa/numa-block.txt"]
+```
+这样启动只读本地文件（毫秒级），列表大小和 jsDelivr 抖动都不再影响开机。
 
 ### clash 用法（rule-provider）
 ```yaml
@@ -34,19 +47,24 @@ rules:
 ```
 
 ### 上游与许可
-| 源 | 条数 | 许可 |
-|---|---|---|
-| [Hagezi DNS blocklists](https://github.com/hagezi/dns-blocklists) pro | 235,046 | GPL-3.0 |
+| 源 | 条数 | 用于 | 许可 |
+|---|---|---|---|
+| [Hagezi](https://github.com/hagezi/dns-blocklists) **Light** | 105,185 | slim | GPL-3.0 |
+| [Hagezi](https://github.com/hagezi/dns-blocklists) **Pro** | 235,046 | full | GPL-3.0 |
 | [217heidai/adblockfilters](https://github.com/217heidai/adblockfilters) | 241,710 | 见上游仓库 |
-| [anti-AD](https://github.com/privacy-protection-tools/anti-AD) | 108,784 | MIT |
-| [AdGuard DNS filter](https://github.com/AdguardTeam/AdGuardSDNSFilter) | 199,523 | GPL-3.0 |
-| [Loyalsoldier/clash-rules](https://github.com/Loyalsoldier/clash-rules) reject（clash payload） | 209,169 | MIT |
+| [anti-AD](https://github.com/privacy-protection-tools/anti-AD) | 108,784 | slim + full | MIT |
+| [AdGuard DNS filter](https://github.com/AdguardTeam/AdGuardSDNSFilter) / [OISD](https://oisd.nl) small | 199,523 / 64,512 | 备用（各自只贡献 243 / 458 条唯一域名，已从两档移除） | — |
+| [Loyalsoldier/clash-rules](https://github.com/Loyalsoldier/clash-rules) reject（clash payload） | 209,169 | slim + full | MIT |
 | [neoHosts](https://github.com/neoFelhz/neohosts) basic（hosts；**可选源，上游 2021-06 后停更**） | 2,411 | MIT |
-| [OISD](https://oisd.nl) small | 64,512 | 见 oisd.nl |
 
-合计 1,058,744 条 → 去重后 418,893 条（去重 60%）。
+- **slim**：423,138 条输入 → 281,188 条 / **5.87 MB**（去重 + 剪掉「父域已被封」的子域）
+- **full**：794,709 条输入 → 398,324 条 / **8.20 MB**
 
-> 源分两档：6 个**必选**源 + 1 个**可选**源（`neohosts`，默认不参与，`BLOCKLIST_OPTIONAL=1` 才启用；上游 2021-06 后停更，仅补历史国内推广位，实测 +404 条）。
+档位用环境变量切换：`BLOCKLIST_PROFILE=slim|full python scripts/build-blocklist.py`（不设则两档都构建）。
+
+> 产物分两档：**slim**（Hagezi Light + anti-AD + Loyalsoldier）给 numa，**full**（再换 Hagezi Pro、加 217heidai）给要全量的场景。两档都会剪掉「父域已被封」的子域——numa/clash 按后缀命中，父域在列表里时子域条目完全冗余，去掉不改变拦截效果（full 约省 2 万条）。
+>
+> 可选源 `neohosts`（`BLOCKLIST_OPTIONAL=1` 启用于两档；上游 2021-06 后停更，仅补历史国内推广位，实测 +398 条）。
 >
 > `Loyalsoldier/clash-rules` 的 reject 是 clash rule-provider payload 格式（`payload:` + `  - '+.domain'`），脚本新增 `clash-payload` 解析：只取域名条目，`GEOIP`/`PROCESS-NAME` 等非域名规则自动丢弃。该源 209,169 条，以广告/统计子域为主（`ad.qq.com`、`ads-union.jd.com`、`pixel.spotify.com`），对最终结果贡献 4,719 个新域名。已核验：**主站整域 0 命中**（qq/baidu/netflix/github/taobao 等均未被整域封禁），293 条主站子域全部是广告/遥测主机。
 >
