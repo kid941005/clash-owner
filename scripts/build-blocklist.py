@@ -108,9 +108,12 @@ def main():
 
     os.makedirs("dist", exist_ok=True)
     lines = sorted(merged)
-    with open(OUT, "w", encoding="utf-8", newline="\n") as fh:
-        fh.write("\n".join(lines) + "\n")
-    sha = hashlib.sha256(open(OUT, "rb").read()).hexdigest()
+    payload = ("\n".join(lines) + "\n").encode("utf-8")
+    sha = hashlib.sha256(payload).hexdigest()
+    unchanged = os.path.exists(OUT) and open(OUT, "rb").read() == payload
+    if not unchanged:
+        with open(OUT, "wb") as fh:
+            fh.write(payload)
     manifest = {
         "generated": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
         "total": len(lines),
@@ -120,11 +123,13 @@ def main():
         "sources": results,
         "sha256": sha,
         "output": OUT,
-        "bytes": os.path.getsize(OUT),
+        "bytes": len(payload),
+        "unchanged": unchanged,
     }
-    with open(MANIFEST, "w", encoding="utf-8") as fh:
-        json.dump(manifest, fh, indent=2, ensure_ascii=False)
-        fh.write("\n")
+    if not unchanged:
+        with open(MANIFEST, "w", encoding="utf-8") as fh:
+            json.dump(manifest, fh, indent=2, ensure_ascii=False)
+            fh.write("\n")
     print(json.dumps(manifest, indent=2, ensure_ascii=False))
     return 0
 

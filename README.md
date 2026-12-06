@@ -43,3 +43,5 @@ rules:
 
 合计 650,052 条 → 去重后 397,114 条（去重 39%）。改源请编辑 `scripts/build-blocklist.py` 的 `SOURCES`；支持纯域名、hosts、AdGuard(`||domain^`) 三种格式。
 
+输出已排序，且只在域名内容真正变化时才提交（manifest 的时间戳不会造成空提交）。
+
