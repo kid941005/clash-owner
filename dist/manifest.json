@@ -1,30 +1,25 @@
 {
-  "generated": "2026-12-06T11:55:02+00:00",
-  "total": 413967,
-  "entries_before_dedupe": 855479,
-  "duplicates_removed": 441512,
+  "generated": "2026-12-06T11:55:43+00:00",
+  "total": 413770,
+  "entries_before_dedupe": 855241,
+  "duplicates_removed": 441471,
   "allowlisted": 0,
   "sources": {
-    "hagezi-pro": {
+    "adguard-dns": {
       "ok": true,
-      "count": 235046
+      "count": 199523
     },
     "217heidai": {
       "ok": true,
       "count": 241710
     },
-    "cjx-annoyance": {
+    "hagezi-pro": {
       "ok": true,
-      "count": 103,
-      "skipped": {
-        "options": 53,
-        "path": 521,
-        "cosmetic": 1071,
-        "exception": 7,
-        "ip": 1,
-        "brand": 12,
-        "invalid": 7
-      }
+      "count": 234808
+    },
+    "anti-ad": {
+      "ok": true,
+      "count": 108784
     },
     "adguard-chinese": {
       "ok": true,
@@ -39,21 +34,26 @@
         "invalid": 118
       }
     },
-    "anti-ad": {
-      "ok": true,
-      "count": 108784
-    },
     "oisd-small": {
       "ok": true,
       "count": 64512
     },
-    "adguard-dns": {
+    "cjx-annoyance": {
       "ok": true,
-      "count": 199523
+      "count": 103,
+      "skipped": {
+        "options": 53,
+        "path": 521,
+        "cosmetic": 1071,
+        "exception": 7,
+        "ip": 1,
+        "brand": 12,
+        "invalid": 7
+      }
     }
   },
-  "sha256": "4953fd23d0ecca19414f1b40fef02818c5de48dcbd6da18198e679589b45e8b6",
+  "sha256": "22c4d3596dd81541e6ed82b05963b3430abd82a26fb6556fdebec746f99a5c41",
   "output": "dist/numa-block.txt",
-  "bytes": 8583001,
+  "bytes": 8579004,
   "unchanged": false
 }
