@@ -1,14 +1,14 @@
 {
-  "generated": "2026-12-06T12:14:49+00:00",
+  "generated": "2026-12-07T01:16:30+00:00",
   "profile": "full",
-  "total": 397971,
-  "entries_before_dedupe": 794471,
-  "duplicates_removed": 396500,
+  "total": 392074,
+  "entries_before_dedupe": 787275,
+  "duplicates_removed": 395201,
   "allowlisted": 0,
   "sources": {
     "hagezi-pro": {
       "ok": true,
-      "count": 234808
+      "count": 227268
     },
     "anti-ad": {
       "ok": true,
@@ -16,15 +16,15 @@
     },
     "loyalsoldier-reject": {
       "ok": true,
-      "count": 209169
+      "count": 209513
     },
     "217heidai": {
       "ok": true,
       "count": 241710
     }
   },
-  "sha256": "04508a454a61a3196b72edc2a362ed40b32561e612cbd410829f949458c577b8",
+  "sha256": "67d6af7c2e1ebb9edc9e081afe16153013755c755d20a7d68660f37e8e9c5d65",
   "output": "dist/numa-block-full.txt",
-  "bytes": 8189298,
+  "bytes": 8045742,
   "unchanged": false
 }
