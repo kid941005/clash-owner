@@ -1,0 +1,38 @@
+# —— 下载类（NAS 本机 / host 网络容器）——
+- PROCESS-NAME-WILDCARD,qbittorrent*,DIRECT      # 覆盖 qbittorrent-nox / qbittorrent
+- PROCESS-NAME-WILDCARD,transmission*,DIRECT     # transmission-daemon 会被截断成 transmission-da
+- PROCESS-NAME-WILDCARD,aria2*,DIRECT
+- PROCESS-NAME-WILDCARD,rtorrent*,DIRECT
+- PROCESS-NAME-WILDCARD,deluge*,DIRECT           # deluged / deluge-web
+- PROCESS-NAME-WILDCARD,amule*,DIRECT
+- PROCESS-NAME,mlnet,DIRECT                      # mldonkey
+- PROCESS-NAME-WILDCARD,verysync*,DIRECT         # 微力同步
+- PROCESS-NAME-WILDCARD,syncthing*,DIRECT        # 视情况：只做局域网同步可直连
+# —— 下载类 ——
+- PROCESS-NAME,qbittorrent.exe,DIRECT
+- PROCESS-NAME,transmission-qt.exe,DIRECT
+- PROCESS-NAME,Thunder.exe,DIRECT
+- PROCESS-NAME,ThunderPlatform.exe,DIRECT      # 迅雷
+- PROCESS-NAME,IDMan.exe,DIRECT                # IDM
+- PROCESS-NAME,BitComet.exe,DIRECT
+- PROCESS-NAME,uTorrent.exe,DIRECT
+- PROCESS-NAME,Motrix.exe,DIRECT
+- PROCESS-NAME,BaiduNetdisk.exe,DIRECT         # 百度网盘
+
+# —— 社交 / 国内常用 ——
+- PROCESS-NAME,Weixin.exe,DIRECT
+- PROCESS-NAME-WILDCARD,WeChat*,DIRECT         # 含 WeChatAppEx 小程序
+- PROCESS-NAME-WILDCARD,DingTalk*,DIRECT
+- PROCESS-NAME,QQ.exe,DIRECT
+- PROCESS-NAME,TIM.exe,DIRECT
+- PROCESS-NAME,WXWork.exe,DIRECT               # 企业微信
+- PROCESS-NAME,Feishu.exe,DIRECT
+- PROCESS-NAME,Lark.exe,DIRECT
+- PROCESS-NAME,wemeetapp.exe,DIRECT            # 腾讯会议
+- PROCESS-NAME,cloudmusic.exe,DIRECT           # 网易云音乐
+- PROCESS-NAME,com.tencent.mm,DIRECT            # 微信
+- PROCESS-NAME,com.tencent.mobileqq,DIRECT      # QQ
+- PROCESS-NAME,com.tencent.wework,DIRECT        # 企业微信
+- PROCESS-NAME,com.alibaba.android.rimet,DIRECT # 钉钉
+- PROCESS-NAME,com.ss.android.lark,DIRECT       # 飞书
+- PROCESS-NAME,com.xingin.xhs,DIRECT            # 小红书
