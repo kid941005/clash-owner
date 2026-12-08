@@ -123,7 +123,9 @@ DOMAIN-SUFFIX,xingtan.one
 # --- Z ---
 # 朱雀PT
 DOMAIN-SUFFIX,zhuque.in
-
+DOMAIN-SUFFIX,fengchao.chat
+DOMAIN-SUFFIX,savept.icu
+DOMAIN-SUFFIX,pthub.cc
 # ============ 可选补充（DNS 均可解析，站点归属请自行核对后再启用）============
 # DOMAIN-SUFFIX,hdchina.org      # 瓷器
 # DOMAIN-SUFFIX,hdcity.city      # 城市
