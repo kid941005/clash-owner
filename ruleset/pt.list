@@ -4,6 +4,7 @@
 #       `DOMAIN-SUFFIX,xxx # 备注` 会被解析成域名 "xxx # 备注"，永远不会命中。
 #       因此本文件所有注释均独占一行。
 # 修订：2026-11-07 行内注释外移、域名统一小写、修正 hdfun.me、保留 hdwing.org（已复核可访问）
+# 修订：2026-12-08 追加 pthub.cc / savept.icu 收录的 PT 站点（新增 137 个可解析域名；另 56 个暂不可解析，注释保留）
 
 # --- A ---
 DOMAIN-SUFFIX,0ff.cc
@@ -127,16 +128,283 @@ DOMAIN-SUFFIX,fengchao.chat
 DOMAIN-SUFFIX,savept.icu
 DOMAIN-SUFFIX,pthub.cc
 # ============ 可选补充（DNS 均可解析，站点归属请自行核对后再启用）============
-# DOMAIN-SUFFIX,hdchina.org      # 瓷器
-# DOMAIN-SUFFIX,hdcity.city      # 城市
-# DOMAIN-SUFFIX,lemonhd.org      # 柠檬
 # DOMAIN-SUFFIX,hdarea.co        # 面积
-# DOMAIN-SUFFIX,pthome.net       # 铂金家
-# DOMAIN-SUFFIX,ptsbao.club      # 烧包
 # DOMAIN-SUFFIX,npupt.com        # NPUPT
 # DOMAIN-SUFFIX,dmhy.org         # 动漫花园
-# DOMAIN-SUFFIX,u2.dmhy.org      # U2 分享园
 # DOMAIN-SUFFIX,nyaa.si          # Nyaa
 # DOMAIN-SUFFIX,acg.rip          # ACG.RIP
 # DOMAIN-SUFFIX,bangumi.moe      # 萌番组
 # DOMAIN-SUFFIX,mikanime.tv      # Mikan 备用域
+
+# ============ 2026-12-08 从 PT 导航站补全（pthub.cc 167 站 / savept.icu 176 链接）============
+# 来源：pthub.cc 各站点页「点击访问」外链 + savept.icu 首页链接；已剔除与本文件重复的 37 个（后缀命中即重复，如 kp.m-team.cc ⊂ m-team.cc）。
+# 注意：rule-provider 不解析行内注释，故站点名与域名分行书写。
+
+# --- 1 ---
+DOMAIN-SUFFIX,13city.org
+
+# --- A ---
+DOMAIN-SUFFIX,animebytes.tv
+DOMAIN-SUFFIX,animez.to
+DOMAIN-SUFFIX,avistaz.to
+DOMAIN-SUFFIX,azusa.wiki
+
+# --- B ---
+DOMAIN-SUFFIX,beitai.pt
+DOMAIN-SUFFIX,beyond-hd.me
+DOMAIN-SUFFIX,bilibili.download
+DOMAIN-SUFFIX,bitporn.eu
+DOMAIN-SUFFIX,blutopia.cc
+DOMAIN-SUFFIX,broadcasthe.net
+DOMAIN-SUFFIX,brokenstones.is
+
+# --- C ---
+DOMAIN-SUFFIX,cangbao.ge
+DOMAIN-SUFFIX,carpt.net
+DOMAIN-SUFFIX,cc.mypt.cc
+DOMAIN-SUFFIX,ccfbits.org
+DOMAIN-SUFFIX,cinematik.net
+DOMAIN-SUFFIX,clearjav.com
+DOMAIN-SUFFIX,club.hares.top
+DOMAIN-SUFFIX,colapt.com
+DOMAIN-SUFFIX,cspt.top
+DOMAIN-SUFFIX,cyanbug.net
+
+# --- D ---
+DOMAIN-SUFFIX,daopt.top
+DOMAIN-SUFFIX,dicmusic.com
+DOMAIN-SUFFIX,discfan.net
+DOMAIN-SUFFIX,dragonhd.xyz
+DOMAIN-SUFFIX,dstudio.me
+DOMAIN-SUFFIX,dubhe.site
+DOMAIN-SUFFIX,duckboobee.org
+
+# --- E ---
+DOMAIN-SUFFIX,empornium.sx
+DOMAIN-SUFFIX,et8.org
+
+# --- F ---
+DOMAIN-SUFFIX,f1carreras.xyz
+DOMAIN-SUFFIX,fearnopeer.com
+DOMAIN-SUFFIX,filelist.io
+
+# --- G ---
+DOMAIN-SUFFIX,gain.it
+DOMAIN-SUFFIX,gainbound.net
+DOMAIN-SUFFIX,gazellegames.net
+DOMAIN-SUFFIX,greatposterwall.com
+
+# --- H ---
+DOMAIN-SUFFIX,hdarea.club
+DOMAIN-SUFFIX,hdbao.cc
+DOMAIN-SUFFIX,hdchina.org
+DOMAIN-SUFFIX,hdcity.city
+DOMAIN-SUFFIX,hdpt.xyz
+DOMAIN-SUFFIX,hdroute.org
+DOMAIN-SUFFIX,hdvideo.top
+DOMAIN-SUFFIX,hitpt.com
+DOMAIN-SUFFIX,hspt.club
+DOMAIN-SUFFIX,htpt.cc
+DOMAIN-SUFFIX,hudbt.hust.edu.cn
+
+# --- I ---
+DOMAIN-SUFFIX,iptorrents.com
+
+# --- J ---
+DOMAIN-SUFFIX,jpopsuki.eu
+
+# --- K ---
+DOMAIN-SUFFIX,kamept.com
+DOMAIN-SUFFIX,karagarga.in
+DOMAIN-SUFFIX,kufei.org
+
+# --- L ---
+DOMAIN-SUFFIX,lat-team.com
+DOMAIN-SUFFIX,leaves.red
+DOMAIN-SUFFIX,lemonhd.club
+DOMAIN-SUFFIX,lemonhd.net
+DOMAIN-SUFFIX,lemonhd.org
+DOMAIN-SUFFIX,longpt.org
+DOMAIN-SUFFIX,lst.gg
+
+# --- M ---
+DOMAIN-SUFFIX,milkie.cc
+DOMAIN-SUFFIX,monikadesign.uk
+DOMAIN-SUFFIX,mua.xloli.cc
+
+# --- N ---
+DOMAIN-SUFFIX,nanyangpt.com
+DOMAIN-SUFFIX,naturept.top
+DOMAIN-SUFFIX,new.qingwa.pro
+DOMAIN-SUFFIX,njtupt.top
+
+# --- O ---
+DOMAIN-SUFFIX,oldtoons.world
+DOMAIN-SUFFIX,orpheus.network
+DOMAIN-SUFFIX,our.kelu.one
+
+# --- P ---
+DOMAIN-SUFFIX,p.t-baozi.cc
+DOMAIN-SUFFIX,passthepopcorn.me
+DOMAIN-SUFFIX,phoenixproject.app
+DOMAIN-SUFFIX,piggo.me
+DOMAIN-SUFFIX,pixelcove.me
+DOMAIN-SUFFIX,playlet.cc
+DOMAIN-SUFFIX,playletpt.xyz
+DOMAIN-SUFFIX,pt.agsvpt.cn
+DOMAIN-SUFFIX,pt.aling.de
+DOMAIN-SUFFIX,pt.daxiangjiao.org
+DOMAIN-SUFFIX,pt.eastgame.org
+DOMAIN-SUFFIX,pt.gtk.pw
+DOMAIN-SUFFIX,pt.gtkpw.xyz
+DOMAIN-SUFFIX,pt.hd4fans.org
+DOMAIN-SUFFIX,pt.hdclone.top
+DOMAIN-SUFFIX,pt.hdpost.top
+DOMAIN-SUFFIX,pt.hdupt.com
+DOMAIN-SUFFIX,pt.itzmx.com
+DOMAIN-SUFFIX,pt.lajidui.top
+DOMAIN-SUFFIX,pt.luckpt.de
+DOMAIN-SUFFIX,pt.muxuege.org
+DOMAIN-SUFFIX,pt.sjtu.edu.cn
+DOMAIN-SUFFIX,pt.tey.cc
+DOMAIN-SUFFIX,pt.tlf.net
+DOMAIN-SUFFIX,pt.tu88.men
+DOMAIN-SUFFIX,pt.vclib.online
+DOMAIN-SUFFIX,pt.xingyungept.org
+DOMAIN-SUFFIX,pt.yinghuapt.top
+DOMAIN-SUFFIX,ptcafe.club
+DOMAIN-SUFFIX,pterclub.net
+DOMAIN-SUFFIX,ptfans.cc
+DOMAIN-SUFFIX,pthome.net
+DOMAIN-SUFFIX,ptlao.top
+DOMAIN-SUFFIX,ptlgs.org
+DOMAIN-SUFFIX,ptneko.com
+DOMAIN-SUFFIX,ptsbao.club
+DOMAIN-SUFFIX,ptvicomo.net
+DOMAIN-SUFFIX,ptzone.xyz
+DOMAIN-SUFFIX,pussytorrents.org
+
+# --- Q ---
+DOMAIN-SUFFIX,qingwapt.com
+
+# --- R ---
+DOMAIN-SUFFIX,redacted.sh
+DOMAIN-SUFFIX,rousi.pro
+DOMAIN-SUFFIX,rousi.zip
+
+# --- S ---
+DOMAIN-SUFFIX,sbpt.link
+DOMAIN-SUFFIX,sewerpt.com
+DOMAIN-SUFFIX,share.ilolicon.com
+DOMAIN-SUFFIX,si-qi.xyz
+DOMAIN-SUFFIX,speedapp.io
+DOMAIN-SUFFIX,star-space.net
+DOMAIN-SUFFIX,sunnypt.top
+
+# --- T ---
+DOMAIN-SUFFIX,t.tosky.club
+DOMAIN-SUFFIX,thegeeks.click
+DOMAIN-SUFFIX,tmpt.top
+DOMAIN-SUFFIX,tokyopt.xyz
+DOMAIN-SUFFIX,torrentleech.cc
+DOMAIN-SUFFIX,tracker.novahd.top
+
+# --- U ---
+DOMAIN-SUFFIX,u2.dmhy.org
+DOMAIN-SUFFIX,ultrahd.net
+
+# --- W ---
+DOMAIN-SUFFIX,waffles.ch
+DOMAIN-SUFFIX,web.yemapt.org
+DOMAIN-SUFFIX,wintersakura.net
+
+# --- X ---
+DOMAIN-SUFFIX,xdypt.vip
+DOMAIN-SUFFIX,xingwan.cc
+
+# --- Y ---
+DOMAIN-SUFFIX,yhpp.cc
+
+# --- Z ---
+DOMAIN-SUFFIX,zmpt.cc
+DOMAIN-SUFFIX,zrpt.cc
+
+# --- 以下 56 个本机 DNS 当前解析不到（校园网限定 / 国内 DNS 不返回 / 疑似关站），仅作文档保留 ---
+# 确认可达后再取消对应行注释即可启用。
+# --- 5 ---
+# DOMAIN-SUFFIX,52movie.top
+# --- A ---
+# DOMAIN-SUFFIX,aither.cc
+# DOMAIN-SUFFIX,alpharatio.cc
+# DOMAIN-SUFFIX,anthelion.me
+# DOMAIN-SUFFIX,asmrpt.org
+# --- B ---
+# DOMAIN-SUFFIX,bt.byr.cn
+# DOMAIN-SUFFIX,bt.neu6.edu.cn
+# --- C ---
+# DOMAIN-SUFFIX,capybarabr.com
+# --- D ---
+# DOMAIN-SUFFIX,desitorrents.tv
+# DOMAIN-SUFFIX,dreamingtree.me
+# --- E ---
+# DOMAIN-SUFFIX,exoticaz.to
+# --- F ---
+# DOMAIN-SUFFIX,fappaizuri.me
+# DOMAIN-SUFFIX,fsm.name
+# --- G ---
+# DOMAIN-SUFFIX,gamegamept.com
+# DOMAIN-SUFFIX,generation-free.org
+# --- H ---
+# DOMAIN-SUFFIX,haidan.cc
+# DOMAIN-SUFFIX,happyfappy.net
+# DOMAIN-SUFFIX,happyfappy.org
+# DOMAIN-SUFFIX,hawke.uno
+# DOMAIN-SUFFIX,hd-only.org
+# DOMAIN-SUFFIX,hd-torrents.org
+# DOMAIN-SUFFIX,hdclone.org
+# DOMAIN-SUFFIX,hxpt.org
+# --- I ---
+# DOMAIN-SUFFIX,ianon.app
+# DOMAIN-SUFFIX,ipt.lol
+# --- J ---
+# DOMAIN-SUFFIX,joyhd.net
+# --- M ---
+# DOMAIN-SUFFIX,momentpt.com
+# DOMAIN-SUFFIX,momentpt.top
+# DOMAIN-SUFFIX,mooko.org
+# DOMAIN-SUFFIX,morethantv.me
+# DOMAIN-SUFFIX,musopia.vip
+# DOMAIN-SUFFIX,myanonamouse.net
+# --- N ---
+# DOMAIN-SUFFIX,nebulance.io
+# --- O ---
+# DOMAIN-SUFFIX,oshen.win
+# --- P ---
+# DOMAIN-SUFFIX,pixelhd.me
+# DOMAIN-SUFFIX,pt.cdfile.org
+# DOMAIN-SUFFIX,pt.cdy.pics
+# DOMAIN-SUFFIX,pt.msg.vg
+# DOMAIN-SUFFIX,pt.mypt.cc
+# DOMAIN-SUFFIX,pt.ying.us.kg
+# DOMAIN-SUFFIX,ptlover.cc
+# DOMAIN-SUFFIX,ptskit.com
+# DOMAIN-SUFFIX,ptskit.org
+# --- R ---
+# DOMAIN-SUFFIX,raingfh.top
+# DOMAIN-SUFFIX,retrotoon.world
+# --- S ---
+# DOMAIN-SUFFIX,sakurapt.net
+# DOMAIN-SUFFIX,skypixelpt.net
+# DOMAIN-SUFFIX,sportscult.org
+# --- T ---
+# DOMAIN-SUFFIX,tangpt.top
+# DOMAIN-SUFFIX,teamhd.org
+# DOMAIN-SUFFIX,tokyo-manga.top
+# --- U ---
+# DOMAIN-SUFFIX,uhd100.com
+# DOMAIN-SUFFIX,uhdbits.org
+# DOMAIN-SUFFIX,uhddolby.com
+# --- V ---
+# DOMAIN-SUFFIX,v2.nzbs.in
+# --- X ---
+# DOMAIN-SUFFIX,xingyunge.top
