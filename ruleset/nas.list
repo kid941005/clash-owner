@@ -142,6 +142,7 @@ DOMAIN,905.jsy902.xyz
 # wly312.buzz / wly311.buzz / 332532.xyz：NXDOMAIN（A+AAAA 双查，2026-11-07），机场疑似换域
 # unodesource.com：NXDOMAIN，且已被 DOMAIN-KEYWORD,nodesource 覆盖，无需单列
 # DOMAIN-SUFFIX,wly312.buzz
+DOMAIN-SUFFIX,apikey.fan
 # DOMAIN-SUFFIX,wly311.buzz
 # DOMAIN-SUFFIX,332532.xyz
 # DOMAIN-SUFFIX,unodesource.com
