@@ -13,10 +13,7 @@ clash 自用图标，配置文件
 ```toml
 [blocking]
 enabled = true
-lists = [
-  "https://cdn.jsdelivr.net/gh/kid941005/clash-owner@main/dist/numa-block.txt",
-  "file:///root/.config/numa/block-extra.txt",
-]
+lists = ["https://cdn.jsdelivr.net/gh/kid941005/clash-owner@main/dist/numa-block.txt"]
 ```
 `dist/numa-block.txt` 是 slim 版（约 5.7 MB），要全量就把 URL 换成 `dist/numa-block-full.txt`。jsDelivr 缓存约 12 小时，需要立刻生效就访问
 `https://purge.jsdelivr.net/gh/kid941005/clash-owner@main/dist/numa-block.txt` 刷新。

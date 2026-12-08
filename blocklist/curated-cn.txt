@@ -1,6 +1,11 @@
 # 自建精选源：国内广告 / 埋点 / 广告落地页（curated，随仓库版本化）
 # 用途：作为 build-blocklist.py 的本地数据源参与 slim / full 两档构建，
-#       换设备重建 dist 时不会丢失；numa 侧无需再单独维护 block-extra.txt。
+#       换设备重建 dist 时不会丢失。**这是唯一的手工清单**：numa 侧只读 dist/numa-block.txt，
+#       原 block-extra.txt 已于 2026-12-08 合并去重后删除，不再有第二个文件。
+#
+# 已核验「无需收录」（上游已覆盖，加进来只是重复）：
+#   googletagmanager.com / doubleclick.net / googleadservices.com / adservice.google.com
+#   这 4 个整域已在 dist 中，按「后缀命中」语义，其 www. / ad. / ads. / stats.g. / pagead2. 子域自动被拦。
 #
 # 收录标准：
 #   1. 只写「广告节点 / 埋点 / 落地页」这类可整域封禁的域名，绝不写主站域；
