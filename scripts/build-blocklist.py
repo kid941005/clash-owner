@@ -26,6 +26,8 @@ SOURCES = [
     {"name": "adguard-dns", "url": "https://adguardteam.github.io/AdGuardSDNSFilter/Filters/filter.txt", "fmt": "adblock"},
     # 中文补充：Loyalsoldier clash-rules reject 列表（clash payload 格式，维护活跃）
     {"name": "loyalsoldier-reject", "url": "https://cdn.jsdelivr.net/gh/Loyalsoldier/clash-rules@release/reject.txt", "fmt": "clash-payload"},
+    # 自建精选：国内广告 / 埋点 / 落地页（blocklist/curated-cn.txt，随仓库版本化；slim / full 两档都带上）
+    {"name": "curated-cn", "url": "blocklist/curated-cn.txt", "fmt": "domain"},
     # 可选源：默认不参与构建（上游 2021-06 后停更，仅历史国内推广位）。BLOCKLIST_OPTIONAL=1 时启用。
     {"name": "neohosts-basic", "url": "https://cdn.jsdelivr.net/gh/neoFelhz/neohosts@gh-pages/basic/hosts.txt", "fmt": "domain", "optional": True},
 ]
@@ -37,9 +39,9 @@ MANIFEST = "dist/manifest.json"
 # 产物档位。slim 给 numa 快速启动（Hagezi Light + anti-AD + Loyalsoldier），full 为全量。
 # BLOCKLIST_PROFILE=slim|full 只构建其中一档；不设则两档都构建。
 PROFILES = {
-    "slim": {"sources": ["hagezi-light", "anti-ad", "loyalsoldier-reject"],
+    "slim": {"sources": ["hagezi-light", "anti-ad", "loyalsoldier-reject", "curated-cn"],
              "out": OUT, "manifest": MANIFEST},
-    "full": {"sources": ["hagezi-pro", "anti-ad", "loyalsoldier-reject", "217heidai"],
+    "full": {"sources": ["hagezi-pro", "anti-ad", "loyalsoldier-reject", "217heidai", "curated-cn"],
              "out": "dist/numa-block-full.txt", "manifest": "dist/manifest-full.json"},
 }
 UA = {"User-Agent": "clash-owner-blocklist-builder/1.0"}
@@ -102,6 +104,10 @@ def parse_strict(text):
 
 
 def fetch(url, timeout=180):
+    if "://" not in url:
+        # 本地数据源（如 blocklist/curated-cn.txt）：随仓库版本化，不走网络
+        with open(url, encoding="utf-8") as fh:
+            return fh.read()
     req = urllib.request.Request(url, headers=UA)
     with urllib.request.urlopen(req, timeout=timeout) as r:
         data = r.read()
