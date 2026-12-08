@@ -124,9 +124,13 @@ DOMAIN-SUFFIX,xingtan.one
 # --- Z ---
 # 朱雀PT
 DOMAIN-SUFFIX,zhuque.in
+
+# --- 导航 / 监控 ---
+# 风潮
 DOMAIN-SUFFIX,fengchao.chat
+# PT 监护室（savept.icu）
 DOMAIN-SUFFIX,savept.icu
-DOMAIN-SUFFIX,pthub.cc
+# pthub.cc 已在 P 段
 # ============ 可选补充（DNS 均可解析，站点归属请自行核对后再启用）============
 # DOMAIN-SUFFIX,hdarea.co        # 面积
 # DOMAIN-SUFFIX,npupt.com        # NPUPT
