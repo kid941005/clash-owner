@@ -28,6 +28,11 @@ SOURCES = [
     {"name": "loyalsoldier-reject", "url": "https://cdn.jsdelivr.net/gh/Loyalsoldier/clash-rules@release/reject.txt", "fmt": "clash-payload"},
     # 自建精选：国内广告 / 埋点 / 落地页（blocklist/curated-cn.txt，随仓库版本化；slim / full 两档都带上）
     {"name": "curated-cn", "url": "blocklist/curated-cn.txt", "fmt": "domain"},
+    # 秋风去广告（AWAvenue Ads Rule，AdGuard 语法，约 977 条；其条目已全部包含在关圣列表中）
+    {"name": "awavenue", "url": "https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/AWAvenue-Ads-Rule.txt", "fmt": "adblock"},
+    # 关圣去广告（TheBestAdrules，AdGuard 语法，约 61.7 万条 / 14 MB；已合并秋风 + GOODBYEADS 全部条目）。
+    # 走 adblock-strict：只收整域封禁，并按 BRANDS 剔除主流站域名；文件大，单源超时放宽到 300s。
+    {"name": "guansheng", "url": "https://raw.githubusercontent.com/guandasheng/adguardhome/master/rule/domain.txt", "fmt": "adblock-strict", "timeout": 300},
     # 可选源：默认不参与构建（上游 2021-06 后停更，仅历史国内推广位）。BLOCKLIST_OPTIONAL=1 时启用。
     {"name": "neohosts-basic", "url": "https://cdn.jsdelivr.net/gh/neoFelhz/neohosts@gh-pages/basic/hosts.txt", "fmt": "domain", "optional": True},
 ]
@@ -39,9 +44,10 @@ MANIFEST = "dist/manifest.json"
 # 产物档位。slim 给 numa 快速启动（Hagezi Light + anti-AD + Loyalsoldier），full 为全量。
 # BLOCKLIST_PROFILE=slim|full 只构建其中一档；不设则两档都构建。
 PROFILES = {
-    "slim": {"sources": ["hagezi-light", "anti-ad", "loyalsoldier-reject", "curated-cn"],
+    # 关圣（guansheng，约 62 万条 / 14 MB）只进 full：slim 保持 numa 快速启动的量级。
+    "slim": {"sources": ["hagezi-light", "anti-ad", "loyalsoldier-reject", "curated-cn", "awavenue"],
              "out": OUT, "manifest": MANIFEST},
-    "full": {"sources": ["hagezi-pro", "anti-ad", "loyalsoldier-reject", "217heidai", "curated-cn"],
+    "full": {"sources": ["hagezi-pro", "anti-ad", "loyalsoldier-reject", "217heidai", "curated-cn", "awavenue", "guansheng"],
              "out": "dist/numa-block-full.txt", "manifest": "dist/manifest-full.json"},
 }
 UA = {"User-Agent": "clash-owner-blocklist-builder/1.0"}
@@ -200,7 +206,7 @@ def main():
 
     doms_by_source, fetched = {}, {}
     with concurrent.futures.ThreadPoolExecutor(max_workers=6) as ex:
-        futs = {ex.submit(fetch, by_name[n]["url"]): n for n in need}
+        futs = {ex.submit(fetch, by_name[n]["url"], by_name[n].get("timeout", 180)): n for n in need}
         for f in concurrent.futures.as_completed(futs):
             n = futs[f]
             try:

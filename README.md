@@ -3,7 +3,7 @@ clash 自用图标，配置文件
 
 每天 03:23（北京时间）由 GitHub Actions 自动聚合上游 → 归一为纯域名 → 去重 → 稳定排序 → 提交。
 
-- 产物：`dist/numa-block.txt`（**slim，271,174 条 / 5.67 MB**，给 numa 快速启动）+ `dist/manifest.json`；`dist/numa-block-full.txt`（**full，387,940 条 / 8.02 MB**）+ `dist/manifest-full.json`
+- 产物：`dist/numa-block.txt`（**slim，278,041 条 / 5.79 MB**，给 numa 快速启动）+ `dist/manifest.json`；`dist/numa-block-full.txt`（**full，634,524 条 / 12.73 MB**）+ `dist/manifest-full.json`
 - 构建脚本：`scripts/build-blocklist.py`（Python 3.12 标准库，无第三方依赖；本地跑：`python scripts/build-blocklist.py`；可选源用 `BLOCKLIST_OPTIONAL=1 python scripts/build-blocklist.py` 启用）
 - 工作流：`.github/workflows/update-numa-blocklist.yml`（定时 + 手动 `workflow_dispatch`）
 - 白名单：`blocklist/allow.txt`（一行一个域名，# 注释；构建时从结果中扣除）
@@ -15,7 +15,7 @@ clash 自用图标，配置文件
 enabled = true
 lists = ["https://cdn.jsdelivr.net/gh/kid941005/clash-owner@main/dist/numa-block.txt"]
 ```
-`dist/numa-block.txt` 是 slim 版（约 5.7 MB），要全量就把 URL 换成 `dist/numa-block-full.txt`。jsDelivr 缓存约 12 小时，需要立刻生效就访问
+`dist/numa-block.txt` 是 slim 版（约 5.8 MB），要全量（含关圣 61.7 万条，约 12.7 MB）就把 URL 换成 `dist/numa-block-full.txt`。jsDelivr 缓存约 12 小时，需要立刻生效就访问
 `https://purge.jsdelivr.net/gh/kid941005/clash-owner@main/dist/numa-block.txt` 刷新。
 
 ### 启动还是慢？把列表放本地（真正的解法）
@@ -47,23 +47,25 @@ rules:
 ### 上游与许可
 | 源 | 条数 | 用于 | 许可 |
 |---|---|---|---|
-| [Hagezi](https://github.com/hagezi/dns-blocklists) **Light** | 65,214 | slim | GPL-3.0 |
-| [Hagezi](https://github.com/hagezi/dns-blocklists) **Pro** | 219,319 | full | GPL-3.0 |
+| [Hagezi](https://github.com/hagezi/dns-blocklists) **Light** | 90,145 | slim | GPL-3.0 |
+| [Hagezi](https://github.com/hagezi/dns-blocklists) **Pro** | 234,638 | full | GPL-3.0 |
 | [217heidai/adblockfilters](https://github.com/217heidai/adblockfilters) | 241,710 | full | 见上游仓库 |
-| [anti-AD](https://github.com/privacy-protection-tools/anti-AD) | 108,784 | slim + full | MIT |
+| [anti-AD](https://github.com/privacy-protection-tools/anti-AD) | 110,033 | slim + full | MIT |
 | [AdGuard DNS filter](https://github.com/AdguardTeam/AdGuardSDNSFilter) / [OISD](https://oisd.nl) small | 199,523 / 64,512 | 备用（各自只贡献 243 / 458 条唯一域名，已从两档移除） | — |
-| [Loyalsoldier/clash-rules](https://github.com/Loyalsoldier/clash-rules) reject（clash payload） | 209,513 | slim + full | MIT |
+| [Loyalsoldier/clash-rules](https://github.com/Loyalsoldier/clash-rules) reject（clash payload） | 212,101 | slim + full | MIT |
+| [秋风去广告 AWAvenue Ads Rule](https://github.com/TG-Twilight/AWAvenue-Ads-Rule)（AdGuard） | 977 | slim + full | GPL-3.0 |
+| [关圣去广告 TheBestAdrules](https://github.com/guandasheng/adguardhome)（AdGuard；已合并秋风 + GOODBYEADS 全部条目） | 617,004 | full | 见上游仓库 |
 | 自建精选 `blocklist/curated-cn.txt`（国内广告 / 埋点 / 落地页） | 28 | slim + full | 本仓库 |
 | [neoHosts](https://github.com/neoFelhz/neohosts) basic（hosts；**可选源，上游 2021-06 后停更**） | 2,411 | MIT |
 
-- **slim**：383,539 条输入 → 271,174 条 / **5.67 MB**（去重 + 剪掉「父域已被封」的子域）
-- **full**：779,354 条输入 → 387,940 条 / **8.02 MB**
+- **slim**：413,284 条输入 → 278,041 条 / **5.79 MB**（去重 + 剪掉「父域已被封」的子域）
+- **full**：1,416,491 条输入 → 634,524 条 / **12.73 MB**（其中关圣新增约 25 万条有效域）
 
-> 上表条数与产物体积为最近一次构建（2026-12-08）的实测值，会随上游每日变化；准确数字以 `dist/manifest*.json` 为准。注意 Hagezi Light 属「手刷精简版」，上游曾整表重制（105,185 → 65,214），故 slim 体积随之下降，并非构建异常。
+> 上表条数与产物体积为最近一次构建（2026-12-11）的实测值，会随上游每日变化；准确数字以 `dist/manifest*.json` 为准。注意 Hagezi Light 属「手刷精简版」，上游会整表重制（曾 105,185 → 65,214 → 90,145），体积随之波动并非构建异常。
 
 档位用环境变量切换：`BLOCKLIST_PROFILE=slim|full python scripts/build-blocklist.py`（不设则两档都构建）。
 
-> 产物分两档：**slim**（Hagezi Light + anti-AD + Loyalsoldier）给 numa，**full**（再换 Hagezi Pro、加 217heidai）给要全量的场景。两档都会剪掉「父域已被封」的子域——numa/clash 按后缀命中，父域在列表里时子域条目完全冗余，去掉不改变拦截效果（full 约省 2 万条）。
+> 产物分两档：**slim**（Hagezi Light + anti-AD + Loyalsoldier + 秋风）给 numa，**full**（再换 Hagezi Pro、加 217heidai 与关圣 61.7 万条）给要全量的场景。两档都会剪掉「父域已被封」的子域——numa/clash 按后缀命中，父域在列表里时子域条目完全冗余，去掉不改变拦截效果（full 约省 2 万条）。
 >
 > 可选源 `neohosts`（`BLOCKLIST_OPTIONAL=1` 启用于两档；上游 2021-06 后停更，仅补历史国内推广位，实测 +398 条）。
 >
