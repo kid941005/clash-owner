@@ -318351,7 +318351,6 @@ log.smoney.vn
 log.snap-shorts.com
 log.snapdeal.com
 log.snow.me
-log.snssdk.com
 log.snssdk.com.bytedns.net
 log.so.hunantv.com
 log.solo-latino.com
@@ -318692,7 +318691,6 @@ log4jdns.x00.it
 log4x.nixcdn.com
 log5-applog-hl.fqnovel.com
 log5-applog-hl.zijieapi.com
-log5-applog-lf.fqnovel.com
 log5-applog-lf.zijieapi.com
 log5-applog.fqnovel.com
 log5-misc-hl.amemv.com
@@ -361334,7 +361332,6 @@ mssdk.snssdk.com
 mssdk.tiktokw.eu
 mssdk.tiktokw.us
 mssdk.volces.com
-mssdk.zijieapi.com
 mssdk16-normal-alisg.tiktokv.com
 mssdk16-normal-no1a.tiktokv.eu
 mssdk16-normal-sg.capcutapi.com

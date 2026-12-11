@@ -131790,7 +131790,6 @@ log.smartclearpro.com
 log.smoney.vn
 log.snapdeal.com
 log.snow.me
-log.snssdk.com
 log.so.hunantv.com
 log.sprocket.bz
 log.stat.kugou.com
@@ -131971,7 +131970,6 @@ log32-normal-zr-useast1a.tiktokv.com
 log32-normal.tiktokv.com
 log4x.nixcdn.com
 log5-applog-hl.zijieapi.com
-log5-applog-lf.fqnovel.com
 log5-applog-lf.zijieapi.com
 log5-misc-hl.amemv.com
 log5-misc-lf.amemv.com
@@ -152558,7 +152556,6 @@ mssdk.capcutapi.us
 mssdk.snssdk.com
 mssdk.tiktokw.us
 mssdk.volces.com
-mssdk.zijieapi.com
 mssdk16-normal-us-ttp.capcutapi.us
 mssdk16-normal-us-ttp2.capcutapi.us
 mssdk3-normal-hj.zijieapi.com
