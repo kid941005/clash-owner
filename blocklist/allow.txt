@@ -3,3 +3,9 @@
 # 例：
 # example.com
 # tracker.example.net
+
+# 用户指定放行（2026-12-11）：头条/番茄 App 的登录与统计链路，误拦会导致功能异常
+# 这三条在各聚合源里都是精确条目，其父域（snssdk.com / zijieapi.com / fqnovel.com）并未被封
+log.snssdk.com
+mssdk.zijieapi.com
+log5-applog-lf.fqnovel.com

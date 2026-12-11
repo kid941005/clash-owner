@@ -24,7 +24,6 @@ ichannel.snssdk.com
 zlink.toutiao.com
 
 # ── 番茄小说 / 红果短剧：埋点补充（同域兄弟已在聚合上游中）──
-log5-applog-lf.fqnovel.com
 mon11-misc-hl.fqnovel.com
 ossnt-errlog.umeng.com
 
