@@ -14,6 +14,7 @@
 #
 # 更新：2026-12-08 初版（来源 = 用户点名缺口 + 社区实测规则
 #       lzwsoldier/stash-hongguo-adblock、abclq/home-dns-adblock + 本机逐条 DNS 核查）
+#       2026-12-11 补 3 条：gromore.cn / ssp.weibo.com / adx.taobao.com（对 634,524 条 full 实测的活缺口）
 
 # ── 字节跳动：巨量引擎 / 抖音广告 / 效果归因 ──
 ad.oceanengine.com
@@ -42,6 +43,11 @@ ad.xiaohongshu.com
 ad.soulapp.cn
 ads.anjuke.com
 ads.yidianzixun.com
+
+# ── 广告交易 / 聚合 SDK（2026-12-11 实测：聚合上游未覆盖、DNS 解析成功）──
+gromore.cn
+ssp.weibo.com
+adx.taobao.com
 
 # ── 红果 / 番茄 广告落地页（第三方设备抓包实测；部分按地域启用，本机解析为空，保留备用）──
 comfylink.com
