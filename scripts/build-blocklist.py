@@ -20,7 +20,9 @@ import concurrent.futures, datetime, gzip, hashlib, json, os, re, sys, time, url
 SOURCES = [
     {"name": "hagezi-light", "url": "https://fastly.jsdelivr.net/gh/hagezi/dns-blocklists@main/wildcard/light-onlydomains.txt", "fmt": "domain"},
     {"name": "hagezi-pro", "url": "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@main/wildcard/pro-onlydomains.txt", "fmt": "domain"},
-    {"name": "anti-ad",    "url": "https://anti-ad.net/domains.txt", "fmt": "domain"},
+    # anti-ad.net 源站会对构建机限速/断连（2026-12-12 实测 60s 只给 100KB），改用官方仓库的 jsDelivr 镜像，源站仅作兜底
+    {"name": "anti-ad",    "url": "https://cdn.jsdelivr.net/gh/privacy-protection-tools/anti-AD@master/anti-ad-domains.txt",
+                           "mirrors": ["https://anti-ad.net/domains.txt"], "fmt": "domain"},
     {"name": "217heidai",  "url": "https://cdn.jsdelivr.net/gh/217heidai/adblockfilters@main/rules/adblockdns.txt", "fmt": "adblock"},
     {"name": "oisd-small", "url": "https://small.oisd.nl/domainswild", "fmt": "domain"},
     # OISD big（约 21.4 万条，只进 full 档）：定位「Block. Don't break.」，误伤率低于 Hagezi 激进档。
@@ -134,6 +136,18 @@ def fetch(url, timeout=180):
     raise last
 
 
+def fetch_source(src):
+    """按 url → mirrors 顺序取源：单个 CDN 抖动时不至于让整个构建失败。"""
+    last = None
+    for u in [src["url"]] + list(src.get("mirrors", [])):
+        try:
+            return fetch(u, src.get("timeout", 180))
+        except Exception as e:
+            last = e
+            print("[fetch] %s: %s failed: %s" % (src["name"], u, str(e)[:120]), file=sys.stderr)
+    raise last
+
+
 def valid(d):
     return bool(d) and "." in d and d not in BAD and DOMAIN_RE.match(d) is not None
 
@@ -218,7 +232,7 @@ def main():
 
     doms_by_source, fetched = {}, {}
     with concurrent.futures.ThreadPoolExecutor(max_workers=6) as ex:
-        futs = {ex.submit(fetch, by_name[n]["url"], by_name[n].get("timeout", 180)): n for n in need}
+        futs = {ex.submit(fetch_source, by_name[n]): n for n in need}
         for f in concurrent.futures.as_completed(futs):
             n = futs[f]
             try:
