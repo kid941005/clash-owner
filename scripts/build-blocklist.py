@@ -15,7 +15,7 @@ hosts file (0.0.0.0 / 127.0.0.1 / ::), AdGuard (||domain^), clash rule-provider 
 Sources marked optional:True are skipped unless env BLOCKLIST_OPTIONAL=1.
 Whitelist: blocklist/allow.txt (one domain per line, # comments) is subtracted from the result.
 """
-import concurrent.futures, datetime, gzip, hashlib, json, os, re, sys, urllib.request
+import concurrent.futures, datetime, gzip, hashlib, json, os, re, sys, time, urllib.request
 
 SOURCES = [
     {"name": "hagezi-light", "url": "https://fastly.jsdelivr.net/gh/hagezi/dns-blocklists@main/wildcard/light-onlydomains.txt", "fmt": "domain"},
@@ -23,6 +23,9 @@ SOURCES = [
     {"name": "anti-ad",    "url": "https://anti-ad.net/domains.txt", "fmt": "domain"},
     {"name": "217heidai",  "url": "https://cdn.jsdelivr.net/gh/217heidai/adblockfilters@main/rules/adblockdns.txt", "fmt": "adblock"},
     {"name": "oisd-small", "url": "https://small.oisd.nl/domainswild", "fmt": "domain"},
+    # OISD big（约 21.4 万条，只进 full 档）：定位「Block. Don't break.」，误伤率低于 Hagezi 激进档。
+    # 行格式为 *.domain，parse() 末尾的 lstrip("*.") 已处理。
+    {"name": "oisd-big", "url": "https://big.oisd.nl/domainswild", "fmt": "domain"},
     {"name": "adguard-dns", "url": "https://adguardteam.github.io/AdGuardSDNSFilter/Filters/filter.txt", "fmt": "adblock"},
     # 中文补充：Loyalsoldier clash-rules reject 列表（clash payload 格式，维护活跃）
     {"name": "loyalsoldier-reject", "url": "https://cdn.jsdelivr.net/gh/Loyalsoldier/clash-rules@release/reject.txt", "fmt": "clash-payload"},
@@ -47,7 +50,7 @@ PROFILES = {
     # 关圣（guansheng，约 62 万条 / 14 MB）只进 full：slim 保持 numa 快速启动的量级。
     "slim": {"sources": ["hagezi-light", "anti-ad", "loyalsoldier-reject", "curated-cn", "awavenue"],
              "out": OUT, "manifest": MANIFEST},
-    "full": {"sources": ["hagezi-pro", "anti-ad", "loyalsoldier-reject", "217heidai", "curated-cn", "awavenue", "guansheng"],
+    "full": {"sources": ["hagezi-pro", "anti-ad", "loyalsoldier-reject", "217heidai", "oisd-big", "curated-cn", "awavenue", "guansheng"],
              "out": "dist/numa-block-full.txt", "manifest": "dist/manifest-full.json"},
 }
 UA = {"User-Agent": "clash-owner-blocklist-builder/1.0"}
@@ -115,11 +118,20 @@ def fetch(url, timeout=180):
         with open(url, encoding="utf-8") as fh:
             return fh.read()
     req = urllib.request.Request(url, headers=UA)
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        data = r.read()
-        if r.headers.get("Content-Encoding") == "gzip" or url.endswith(".gz"):
-            data = gzip.decompress(data)
-        return data.decode("utf-8", "replace")
+    last = None
+    for attempt in range(3):  # 上游 CDN 偶发 RemoteDisconnected，重试两次再放弃
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                data = r.read()
+                gz = r.headers.get("Content-Encoding") == "gzip" or url.endswith(".gz")
+            if gz:
+                data = gzip.decompress(data)
+            return data.decode("utf-8", "replace")
+        except Exception as e:
+            last = e
+            if attempt < 2:
+                time.sleep(2 * (attempt + 1))
+    raise last
 
 
 def valid(d):
@@ -220,6 +232,12 @@ def main():
                     fetched[n]["skipped"] = skipped
             except Exception as e:
                 fetched[n] = {"ok": False, "error": str(e)[:200]}
+
+    failed = [n for n in need if n not in extra and not fetched.get(n, {}).get("ok")]
+    if failed:
+        # 必需源缺失时拒绝写盘：否则会静默产出残缺 dist（2026-12-12 曾因网络抖动发生）
+        print("[build] required sources failed: %s; refusing to write dist" % ", ".join(failed), file=sys.stderr)
+        return 1
 
     os.makedirs("dist", exist_ok=True)
     rc = 0
