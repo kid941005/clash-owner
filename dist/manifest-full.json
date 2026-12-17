@@ -1,14 +1,14 @@
 {
-  "generated": "2026-12-16T08:56:56+00:00",
+  "generated": "2026-12-17T00:58:05+00:00",
   "profile": "full",
-  "total": 651427,
-  "entries_before_dedupe": 1647405,
-  "duplicates_removed": 995978,
+  "total": 651841,
+  "entries_before_dedupe": 1648185,
+  "duplicates_removed": 996344,
   "allowlisted": 3,
   "sources": {
     "hagezi-pro": {
       "ok": true,
-      "count": 238408
+      "count": 236814
     },
     "anti-ad": {
       "ok": true,
@@ -16,7 +16,7 @@
     },
     "loyalsoldier-reject": {
       "ok": true,
-      "count": 214969
+      "count": 215720
     },
     "217heidai": {
       "ok": true,
@@ -24,7 +24,7 @@
     },
     "oisd-big": {
       "ok": true,
-      "count": 217356
+      "count": 218862
     },
     "curated-cn": {
       "ok": true,
@@ -36,20 +36,20 @@
     },
     "guansheng": {
       "ok": true,
-      "count": 624453,
+      "count": 624570,
       "skipped": {
         "options": 2,
         "path": 0,
         "cosmetic": 0,
-        "exception": 290,
+        "exception": 291,
         "ip": 53,
         "brand": 1878,
         "invalid": 1
       }
     }
   },
-  "sha256": "8d42795ba55ed1334030b41964da97bedc93e90891ae2093cfb77b0d690436c1",
+  "sha256": "5606bc5c14bd042e50819b052dc2b97e82b99d0f37f4e2ad7cf6a00087d38d53",
   "output": "dist/numa-block-full.txt",
-  "bytes": 13080942,
+  "bytes": 13089612,
   "unchanged": false
 }
